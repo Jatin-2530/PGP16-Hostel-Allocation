@@ -219,7 +219,7 @@ function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').repl
 
 function flatName(fl,f){return fl===0?`Flat ${f}`:`Flat ${fl}${String(f).padStart(2,'0')}`}
 function roomLbl(fl,f,r){return r||( fl===0?String(f):`${fl}${String(f).padStart(2,'0')}`)}
-function flrInfo(n){return n===0?{n:'G',t:'GND'}:n===1?{n:'1',t:'1ST'}:n===2?{n:'2',t:'2ND'}:{n:String(n),t:n+'RD'}}
+function flrInfo(n){return n===0?{n:'G',t:'GRD'}:n===1?{n:'1',t:'1ST'}:n===2?{n:'2',t:'2ND'}:{n:String(n),t:n+'RD'}}
 
 function occsHTML(list,hl){
   if(!list||!list.length)return'';
