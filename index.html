@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IIM Rohtak — Hostel Directory PGP16</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f1f5f9;--white:#fff;--border:#e2e8f0;--border-lt:#f1f5f9;
+  --text:#0f172a;--muted:#64748b;--dim:#94a3b8;
+  --h1:#2563eb;--h1l:#eff6ff;
+  --h2:#059669;--h2l:#ecfdf5;
+  --h3:#d97706;--h3l:#fffbeb;
+  --h4:#dc2626;--h4l:#fef2f2;
+  --h5:#7c3aed;--h5l:#f5f3ff;
+}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:14px;line-height:1.5}
+
+/* ── HEADER ─────────────────────────────────── */
+.hdr{background:var(--white);border-bottom:1px solid var(--border);padding:0 28px;position:sticky;top:0;z-index:100;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.hdr-in{max-width:1440px;margin:0 auto;height:54px;display:flex;align-items:center;gap:14px}
+.logo{display:flex;align-items:center;gap:8px}
+.logo-badge{background:var(--h1);color:#fff;font-size:12px;font-weight:800;letter-spacing:.04em;padding:3px 9px;border-radius:5px}
+.logo-name{font-size:15px;font-weight:700;letter-spacing:-.02em;color:var(--text)}
+.logo-sep{width:1px;height:16px;background:var(--border)}
+.logo-sub{font-size:11px;color:var(--muted)}
+.hdr-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+.upd{font-size:11px;color:var(--dim)}
+.refresh{all:unset;cursor:pointer;border:1px solid var(--border);border-radius:6px;padding:5px 11px;font-size:12px;font-weight:500;color:var(--muted);background:var(--white);display:flex;align-items:center;gap:5px;transition:all .15s}
+.refresh:hover{border-color:var(--h1);color:var(--h1);background:var(--h1l)}
+.live{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;color:var(--h2);background:var(--h2l);border:1px solid #a7f3d0;padding:3px 10px;border-radius:100px}
+.dot{width:6px;height:6px;border-radius:50%;background:currentColor;animation:blink 2s ease infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* ── NAV ─────────────────────────────────────── */
+.nav{background:var(--white);border-bottom:1px solid var(--border);padding:0 28px;display:flex;align-items:center;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.tab{all:unset;cursor:pointer;padding:10px 14px;font-size:13px;font-weight:500;color:var(--muted);border-bottom:2px solid transparent;white-space:nowrap;transition:all .15s;margin-bottom:-1px;display:flex;align-items:center;gap:6px}
+.tab:hover{color:var(--text)}
+.tab.on{font-weight:600}
+.tab[data-h="1"].on{color:var(--h1);border-bottom-color:var(--h1)}
+.tab[data-h="2"].on{color:var(--h2);border-bottom-color:var(--h2)}
+.tab[data-h="3"].on{color:var(--h3);border-bottom-color:var(--h3)}
+.tab[data-h="4"].on{color:var(--h4);border-bottom-color:var(--h4)}
+.tab[data-h="5"].on{color:var(--h5);border-bottom-color:var(--h5)}
+.tab[data-h="all"].on{color:var(--text);border-bottom-color:var(--text)}
+.cnt{font-size:11px;font-weight:600;padding:1px 7px;border-radius:100px;background:#f1f5f9;color:var(--muted);min-width:26px;text-align:center;line-height:16px}
+.spc{flex:1}
+.srch-wrap{position:relative;padding:7px 0}
+.srch-ico{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--dim);pointer-events:none}
+#search{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:6px 12px 6px 32px;font-size:13px;color:var(--text);width:200px;outline:none;transition:border-color .15s,width .2s,box-shadow .15s}
+#search:focus{border-color:var(--h1);background:var(--white);width:240px;box-shadow:0 0 0 3px rgba(37,99,235,.08)}
+#search::placeholder{color:var(--dim)}
+
+/* ── MAIN ─────────────────────────────────────── */
+.main{max-width:1440px;margin:0 auto;padding:24px 28px}
+
+/* ── BUILDING ─────────────────────────────────── */
+.bldg{background:var(--white);border:1px solid var(--border);border-radius:12px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.bldg+.bldg{margin-top:18px}
+.bldg-hdr{padding:15px 20px;display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--border)}
+.bldg-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;flex-shrink:0}
+.bldg-title{font-size:15px;font-weight:700}
+.bldg-meta{font-size:12px;color:var(--muted);margin-top:1px}
+
+/* ── FLOOR ────────────────────────────────────── */
+.flr{display:flex;border-bottom:1px solid var(--border-lt)}
+.flr:last-child{border-bottom:none}
+.flr-side{width:68px;min-width:68px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 6px;border-right:1px solid var(--border-lt);background:#f8fafc;gap:1px}
+.flr-n{font-size:22px;font-weight:800;line-height:1}
+.flr-lbl{font-size:8px;text-transform:uppercase;letter-spacing:.12em;font-weight:600;color:var(--dim)}
+.flats{flex:1;display:flex;flex-wrap:wrap;gap:10px;padding:10px;background:#f8fafc}
+
+/* ── FLAT ─────────────────────────────────────── */
+.flat{background:var(--white);border:1px solid var(--border);border-radius:8px;overflow:hidden;flex:1;min-width:155px;max-width:240px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.flat-lbl{padding:5px 10px;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid var(--border);background:#fafafa}
+.rgrid{display:grid;grid-template-columns:1fr 1fr}
+.rgrid.solo{grid-template-columns:1fr}
+
+/* ── ROOM ─────────────────────────────────────── */
+.room{padding:8px 10px;border:0.5px solid var(--border-lt);min-height:56px;transition:background .1s;cursor:default}
+.room:hover{background:#f8fafc}
+.room.dim{opacity:.2}
+.room.hl{background:#fefce8;outline:1.5px solid #fbbf24;outline-offset:-1.5px}
+.rbadge{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:4px;font-size:9px;font-weight:800;margin-bottom:4px}
+.occ+.occ{margin-top:5px;padding-top:5px;border-top:1px solid var(--border-lt)}
+.occ-name{font-size:11px;font-weight:500;color:var(--text);line-height:1.3}
+.occ-roll{font-size:9px;color:var(--dim);font-family:'SF Mono','Fira Code',monospace}
+
+/* ── SEARCH RESULTS ───────────────────────────── */
+.smeta{font-size:13px;color:var(--muted);margin-bottom:12px}
+.rgrid-s{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-bottom:22px}
+.rcard{background:var(--white);border:1px solid var(--border);border-radius:10px;padding:13px 14px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.rname{font-size:13px;font-weight:600;color:var(--text)}
+.rroll{font-size:11px;color:var(--dim);font-family:monospace;margin-top:2px}
+.rtags{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}
+.rtag{font-size:11px;font-weight:500;padding:2px 9px;border-radius:100px}
+
+/* ── STATE ────────────────────────────────────── */
+.loading{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:80px 24px;gap:14px;color:var(--muted)}
+.spin{width:30px;height:30px;border:2px solid var(--border);border-top-color:var(--h1);border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.err{background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:20px 24px;text-align:center}
+.err strong{color:#dc2626;display:block;margin-bottom:6px}
+.err p{font-size:12px;color:#7f1d1d;line-height:1.6}
+.err button{margin-top:12px;padding:6px 18px;background:#dc2626;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:13px;font-weight:500}
+
+@media(max-width:640px){
+  .hdr,.nav,.main{padding-left:14px;padding-right:14px}
+  .main{padding-top:14px;padding-bottom:14px}
+  .flr-side{width:50px;min-width:50px}
+  .flr-n{font-size:18px}
+  .flat{min-width:130px}
+  .logo-sub,.logo-sep{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="hdr-in">
+    <div class="logo">
+      <span class="logo-badge">IIM</span>
+      <span class="logo-name">Rohtak</span>
+      <span class="logo-sep"></span>
+      <span class="logo-sub">Hostel Directory · PGP16 Batch · 2026</span>
+    </div>
+    <div class="hdr-right">
+      <span class="upd" id="upd"></span>
+      <button class="refresh" id="refreshBtn" onclick="doFetch()">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 2v6h-6M3 12a9 9 0 0 1 15-6.7L21 8M3 22v-6h6M21 12a9 9 0 0 1-15 6.7L3 16"/></svg>
+        Refresh
+      </button>
+      <span class="live"><span class="dot"></span>Live</span>
+    </div>
+  </div>
+</header>
+
+<nav class="nav" id="nav">
+  <button class="tab on" data-h="1">Hostel 1<span class="cnt" id="c1">–</span></button>
+  <button class="tab" data-h="2">Hostel 2<span class="cnt" id="c2">–</span></button>
+  <button class="tab" data-h="3">Hostel 3<span class="cnt" id="c3">–</span></button>
+  <button class="tab" data-h="4">Hostel 4<span class="cnt" id="c4">–</span></button>
+  <button class="tab" data-h="5">Hostel 5<span class="cnt" id="c5">–</span></button>
+  <button class="tab" data-h="all">All Hostels</button>
+  <span class="spc"></span>
+  <div class="srch-wrap">
+    <svg class="srch-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <input type="text" id="search" placeholder="Search name or roll no…" autocomplete="off" spellcheck="false">
+  </div>
+</nav>
+
+<div class="main" id="main">
+  <div class="loading"><div class="spin"></div><span>Loading hostel data…</span></div>
+</div>
+
+<script>
+'use strict';
+// ← PASTE YOUR APPS SCRIPT URL HERE after deploying
+const GAS_URL = 'https://script.google.com/macros/s/AKfycbxbI6aeOV6sGCDzWu6di7n8VnIiDAVT0AXt5DpgpP22hPwiBIfnOxneGJsbzW0L6Wv2Bg/exec';
+const SID='1HpV7MI_t2a-6O25A3efIjZxP2IwTgu6y2rrZWfyJ4As';
+const PUB='https://docs.google.com/spreadsheets/d/e/2PACX-1vTe8smWER77hnyG5D6ZHZumHQAEh5WXQc3u0wkqU0Rkmc-DJ2r0z2f_PBDJ1sKDliHBYumfOjXraZFO/pub?output=csv';
+const COL={1:{a:'#2563eb',l:'#eff6ff'},2:{a:'#059669',l:'#ecfdf5'},3:{a:'#d97706',l:'#fffbeb'},4:{a:'#dc2626',l:'#fef2f2'},5:{a:'#7c3aed',l:'#f5f3ff'}};
+let ALL=[],activeH='1',q='';
+
+function gv(s,k){return s[k+'.']||s[k]||''}
+
+function parseRoom(s){
+  if(!s)return null; s=String(s).trim().toUpperCase();
+  let m=s.match(/^([1-9])(\d{2})([A-D]?)$/); if(m)return{floor:+m[1],flat:+m[2],room:m[3],raw:s};
+  m=s.match(/^(\d{1,2})([A-D]?)$/); if(m)return{floor:0,flat:+m[1],room:m[2],raw:s};
+  return null;
+}
+
+function rowPos(s){
+  const fl=s['Floor'];
+  if(fl!==undefined&&fl!==''&&fl!==null){
+    const floor=parseInt(fl)||0,flat=parseInt(s['Flat'])||0;
+    if(!flat)return null;
+    const room=(s['Room']||'').toString().trim().toUpperCase();
+    const raw=floor===0?String(flat)+room:`${floor}${String(flat).padStart(2,'0')}${room}`;
+    return{floor,flat,room,raw};
+  }
+  return parseRoom(gv(s,'Room No'));
+}
+
+function parseCSV(txt){
+  const sp=l=>{const c=[],ch=l;let cur='',inq=false;for(const x of ch){if(x==='"')inq=!inq;else if(x===','&&!inq){c.push(cur.trim());cur='';}else cur+=x;}c.push(cur.trim());return c;};
+  const lines=txt.split('\n');
+  const hdrs=sp(lines[0]).map(h=>h.replace(/^"|"$/g,'').trim());
+  return lines.slice(1).flatMap(line=>{
+    line=line.trim(); if(!line)return[];
+    const cols=sp(line),obj={};
+    hdrs.forEach((h,j)=>{obj[h]=(cols[j]||'').trim();});
+    const r=obj['Roll No.']||obj['Roll No']||'';
+    return r?[obj]:[];
+  });
+}
+
+function buildTree(rows){
+  const t={};
+  for(const s of rows){
+    const hm=gv(s,'Hostel No').match(/(\d+)/); if(!hm)continue;
+    const h=+hm[1],p=rowPos(s); if(!p)continue;
+    const roll=gv(s,'Roll No'),name=(s['Name']||'').trim();
+    if(!t[h])t[h]={};
+    if(!t[h][p.floor])t[h][p.floor]={};
+    if(!t[h][p.floor][p.flat])t[h][p.floor][p.flat]={};
+    if(!t[h][p.floor][p.flat][p.room])t[h][p.floor][p.flat][p.room]=[];
+    t[h][p.floor][p.flat][p.room].push({roll,name,h,p});
+  }
+  return t;
+}
+
+function countH(n){let c=0;for(const f of Object.values(n||{}))for(const g of Object.values(f))for(const r of Object.values(g))c+=r.length;return c;}
+
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+
+function flatName(fl,f){return fl===0?`Flat ${f}`:`Flat ${fl}${String(f).padStart(2,'0')}`}
+function roomLbl(fl,f,r){return r||( fl===0?String(f):`${fl}${String(f).padStart(2,'0')}`)}
+function flrInfo(n){return n===0?{n:'G',t:'GND'}:n===1?{n:'1',t:'1ST'}:n===2?{n:'2',t:'2ND'}:{n:String(n),t:n+'RD'}}
+
+function occsHTML(list,hl){
+  if(!list||!list.length)return'';
+  return list.map(s=>{
+    const isHl=hl&&(s.name.toLowerCase().includes(hl)||s.roll.toLowerCase().includes(hl));
+    const nm=s.name.split(/\s+/).slice(0,2).join(' ');
+    return`<div class="occ"><div class="occ-name"${isHl?' style="color:#b45309;font-weight:700"':''}>${esc(nm)}</div><div class="occ-roll">${esc(s.roll)}</div></div>`;
+  }).join('');
+}
+
+function renderFlat(fl,f,rooms,ca,cl,hl){
+  const keys=Object.keys(rooms).sort();
+  const cells=keys.map(r=>{
+    const list=rooms[r],has=list&&list.length>0;
+    const isHl=hl&&has&&list.some(s=>s.name.toLowerCase().includes(hl)||s.roll.toLowerCase().includes(hl));
+    return`<div class="room${hl&&has&&!isHl?' dim':''}${isHl?' hl':''}"><div class="rbadge" style="background:${cl};color:${ca}">${roomLbl(fl,f,r)}</div>${occsHTML(list,hl)}</div>`;
+  }).join('');
+  return`<div class="flat"><div class="flat-lbl" style="color:${ca}">${flatName(fl,f)}</div><div class="rgrid${keys.length<=1?' solo':''}">${cells}</div></div>`;
+}
+
+function renderFloor(fn,flats,ca,cl,hl){
+  const{n,t}=flrInfo(fn);
+  const fArr=Object.keys(flats).map(Number).sort((a,b)=>a-b);
+  return`<div class="flr"><div class="flr-side"><div class="flr-n" style="color:${ca}">${n}</div><div class="flr-lbl">${t}</div></div><div class="flats">${fArr.map(f=>renderFlat(fn,f,flats[f],ca,cl,hl)).join('')}</div></div>`;
+}
+
+function renderBldg(h,node,hl){
+  const c=COL[h]||COL[1];
+  const floors=Object.keys(node).map(Number).sort((a,b)=>b-a);
+  const cnt=countH(node);
+  return`<div class="bldg" style="border-top:3px solid ${c.a}"><div class="bldg-hdr"><div class="bldg-icon" style="background:${c.l};color:${c.a}">${h}</div><div><div class="bldg-title">Hostel No. ${h}</div><div class="bldg-meta">${cnt} students · ${floors.length} floor${floors.length!==1?'s':''} · IIM Rohtak PGP16</div></div></div>${floors.map(f=>renderFloor(f,node[f],c.a,c.l,hl)).join('')}</div>`;
+}
+
+function render(){
+  if(!ALL.length)return;
+  const tree=buildTree(ALL),hl=q.toLowerCase().trim(),wrap=document.getElementById('main');
+  [1,2,3,4,5].forEach(h=>{const el=document.getElementById(`c${h}`);if(el){const n=countH(tree[h]);el.textContent=n||'–';}});
+  const hostels=activeH==='all'?[1,2,3,4,5]:[+activeH];
+  let html='';
+  if(hl){
+    const hits=ALL.flatMap(s=>{
+      const hm=gv(s,'Hostel No').match(/(\d+)/),h=hm?+hm[1]:0;
+      const roll=gv(s,'Roll No'),name=s['Name']||'',p=rowPos(s);
+      if(!p)return[];
+      return(name.toLowerCase().includes(hl)||roll.toLowerCase().includes(hl))?[{name,roll,h,p}]:[];
+    });
+    if(hits.length){
+      html+=`<div class="smeta">${hits.length} result${hits.length!==1?'s':''} for "<strong>${esc(q)}</strong>"</div>`;
+      html+=`<div class="rgrid-s">${hits.map(s=>{const c=COL[s.h]||COL[1];return`<div class="rcard" style="border-left:3px solid ${c.a}"><div class="rname">${esc(s.name)}</div><div class="rroll">${esc(s.roll)}</div><div class="rtags"><span class="rtag" style="background:${c.l};color:${c.a}">Hostel ${s.h}</span><span class="rtag" style="background:#f1f5f9;color:#64748b">Room ${esc(s.p.raw)}</span></div></div>`;}).join('')}</div>`;
+    }else{
+      html+=`<div class="smeta" style="padding:40px 0;text-align:center">No results for "<strong>${esc(q)}</strong>"</div>`;
+    }
+    html+=`<div style="display:flex;flex-direction:column;gap:16px">${hostels.map(h=>tree[h]?renderBldg(h,tree[h],hl):'').join('')}</div>`;
+  }else{
+    html+=`<div style="display:flex;flex-direction:column;gap:16px">${hostels.map(h=>tree[h]?renderBldg(h,tree[h],''):'').join('')}</div>`;
+  }
+  wrap.innerHTML=html;
+}
+
+async function doFetch(){
+  const btn=document.getElementById('refreshBtn');
+  if(btn)btn.textContent='Refreshing…';
+  const ts=Date.now();
+  // GAS URL is tried first (works from any origin, sheet stays private)
+  // then fall back to published CSV (works when served over HTTP/HTTPS)
+  const urls=[
+    ...(GAS_URL?[`${GAS_URL}?t=${ts}`]:[]),
+    `https://docs.google.com/spreadsheets/d/${SID}/gviz/tq?tqx=out:csv&headers=1&t=${ts}`,
+    `${PUB}&t=${ts}`
+  ];
+  let ok=false;
+  for(const url of urls){
+    try{
+      const r=await fetch(url,{cache:'no-cache'});
+      if(!r.ok)continue;
+      const txt=await r.text();
+      const trimmed=txt.trim();
+      if(trimmed.startsWith('<'))continue; // got an HTML error page
+      if(trimmed.startsWith('[')){
+        ALL=JSON.parse(txt); // Apps Script returns JSON array directly
+      }else{
+        ALL=parseCSV(txt);
+      }
+      if(!ALL.length)continue;
+      const el=document.getElementById('upd');
+      if(el)el.textContent=`${ALL.length} students · ${new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}`;
+      render();ok=true;break;
+    }catch(e){}
+  }
+  if(!ok&&!ALL.length){
+    const gasHint=GAS_URL?'':`<br><br><strong>Best fix:</strong> Add a Google Apps Script URL — paste it into <code style="background:#fee2e2;padding:1px 5px;border-radius:3px">GAS_URL</code> at the top of the HTML file.`;
+    document.getElementById('main').innerHTML=`<div class="err"><strong>Could not load data</strong><p>The HTML needs to be served over HTTP (not opened as a local file) to fetch Google Sheet data.${gasHint}<br><br>Quick local fix: run <code style="background:#fee2e2;padding:1px 5px;border-radius:3px">python3 -m http.server 8080</code> in your terminal, then open <code style="background:#fee2e2;padding:1px 5px;border-radius:3px">http://localhost:8080/hostel-map.html</code></p><button onclick="doFetch()">Retry</button></div>`;
+  }
+  if(btn)btn.innerHTML='<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 2v6h-6M3 12a9 9 0 0 1 15-6.7L21 8M3 22v-6h6M21 12a9 9 0 0 1-15 6.7L3 16"/></svg> Refresh';
+}
+
+document.getElementById('nav').addEventListener('click',e=>{
+  const t=e.target.closest('[data-h]'); if(!t)return;
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));
+  t.classList.add('on');activeH=t.dataset.h;render();
+});
+
+let st;
+document.getElementById('search').addEventListener('input',e=>{clearTimeout(st);st=setTimeout(()=>{q=e.target.value;render();},200);});
+
+doFetch();
+setInterval(doFetch,60000);
+</script>
+</body>
+</html>
